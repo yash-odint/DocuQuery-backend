@@ -1,0 +1,27 @@
+meta {
+  name: Ask Question
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/query
+  body: json
+  auth: none
+}
+
+headers {
+  X-Session-Token: {{sessionToken}}
+  Accept: text/event-stream
+}
+
+body:json {
+  {
+    "question": "When was the Eiffel Tower completed?"
+  }
+}
+
+docs {
+  Expect a citations event for sample.txt, token events containing the answer
+  (1889), and a final done event with grounded set to true.
+}

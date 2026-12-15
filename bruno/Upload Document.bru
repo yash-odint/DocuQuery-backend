@@ -1,0 +1,33 @@
+meta {
+  name: Upload Document
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/documents
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-Session-Token: {{sessionToken}}
+}
+
+body:multipart-form {
+  file: @file(fixtures/sample.txt)
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("documentId", res.getBody().id);
+  }
+}
+
+tests {
+  test("Sample document indexed", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().filename).to.equal("sample.txt");
+    expect(res.getBody().num_chunks).to.be.greaterThan(0);
+  });
+}

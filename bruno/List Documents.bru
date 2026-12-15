@@ -1,0 +1,23 @@
+meta {
+  name: List Documents
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/documents
+  body: none
+  auth: none
+}
+
+headers {
+  X-Session-Token: {{sessionToken}}
+}
+
+tests {
+  test("Uploaded document is listed", function () {
+    expect(res.getStatus()).to.equal(200);
+    const ids = res.getBody().map(function (document) { return document.id; });
+    expect(ids).to.include(bru.getVar("documentId"));
+  });
+}

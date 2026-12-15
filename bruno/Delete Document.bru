@@ -1,0 +1,21 @@
+meta {
+  name: Delete Document
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/documents/{{documentId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-Session-Token: {{sessionToken}}
+}
+
+tests {
+  test("Document deleted", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

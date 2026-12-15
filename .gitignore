@@ -1,7 +1,23 @@
+# Local environment and credentials
 .venv/
 .env
+.env.*
+!.env.example
+
+# Python bytecode, test caches, and coverage
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python packaging output
 *.egg-info/
-context.md
+/build/
+/dist/
+
+# Local project notes and macOS metadata
+/context.md
+.DS_Store

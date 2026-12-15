@@ -1,0 +1,21 @@
+meta {
+  name: End Session
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/sessions/current
+  body: none
+  auth: none
+}
+
+headers {
+  X-Session-Token: {{sessionToken}}
+}
+
+tests {
+  test("Session ended", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

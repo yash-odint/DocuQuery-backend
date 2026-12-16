@@ -5,6 +5,7 @@ from collections.abc import Callable
 from app.core.config import Settings
 from app.providers.embedders.base import Embedder
 from app.providers.embedders.hashing import HashingEmbedder
+from app.providers.embedders.minilm import MiniLMEmbedder
 from app.providers.llm.base import LLM
 from app.providers.llm.fake import FakeLLM
 from app.providers.vector_stores.base import VectorStore
@@ -12,6 +13,7 @@ from app.providers.vector_stores.memory import InMemoryVectorStore
 
 EMBEDDERS: dict[str, Callable[[Settings], Embedder]] = {
     "hashing": lambda s: HashingEmbedder(dimension=s.embedding_dimension),
+    "minilm": lambda s: MiniLMEmbedder(),
 }
 
 VECTOR_STORES: dict[str, Callable[[Settings], VectorStore]] = {

@@ -24,14 +24,14 @@ class Settings(BaseSettings):
     chunk_overlap: int = Field(default=150, ge=0)
 
     # --- Providers (selected by name; see app/providers/factory.py) ---
-    embedder: Literal["hashing"] = "hashing"
+    embedder: Literal["hashing", "minilm"] = "hashing"
     embedding_dimension: int = Field(default=1024, gt=0)
     vector_store: Literal["memory"] = "memory"
     llm_provider: Literal["fake"] = "fake"
 
     # --- Retrieval ---
     top_k: int = Field(default=4, ge=1, le=50)
-    min_similarity: float = Field(default=0.05, ge=0.0, le=1.0)
+    min_similarity: float | None = Field(default=None, ge=0.0, le=1.0)
 
     # --- Sessions ---
     session_ttl_seconds: int = Field(default=60 * 60, gt=0)

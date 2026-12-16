@@ -30,11 +30,15 @@ def build_container(settings: Settings, clock: Clock = utc_now) -> Container:
     session_repo = InMemorySessionRepository()
     document_repo = InMemoryDocumentRepository()
 
+    min_similarity = settings.min_similarity
+    if min_similarity is None:
+        min_similarity = 0.30 if settings.embedder == "minilm" else 0.05
+
     retrieval = RetrievalService(
         embedder=embedder,
         vector_store=vector_store,
         default_top_k=settings.top_k,
-        min_similarity=settings.min_similarity,
+        min_similarity=min_similarity,
     )
     return Container(
         sessions=SessionService(
